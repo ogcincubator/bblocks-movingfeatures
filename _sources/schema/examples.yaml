@@ -1,0 +1,79 @@
+## Prefixes will be used for all RDF Turtle resources so that they can be omitted from the actual snippets
+# prefixes:
+#   dct: http://purl.org/dc/terms/
+
+## List of examples
+examples:
+  - title: Fish route
+
+    ## Markdown content that will be shown for the example.
+    content:
+      A path a fish might swim in variable ocean currents, with calculated speeds
+
+    ## Base URI for semantic uplift
+    base-uri: http://example.com/activities/
+
+    ## The example can define its own prefixes, that will be merged with the global ones
+    prefixes:
+      mydata: http://example.com/datasets/
+
+    ## List of code snippets for this example
+    snippets:
+      - language: json
+        # Reference to file
+        ref: examples/fish-track.json
+
+  - title: parametric properties snipped
+
+
+    ## Base URI for semantic uplift
+    base-uri: http://example.com/activities/
+
+    ## The example can define its own prefixes, that will be merged with the global ones
+    prefixes:
+      mydata: http://example.com/datasets/
+
+    ## List of code snippets for this example
+    snippets:
+      - language: json
+        # Reference to file
+        schema-ref: "#parametricValues"
+        code: |
+          {
+            "datetimes": [
+              "2025-08-14T01:00:01Z",
+              "2025-08-14T01:10:00Z",
+              "2025-08-14T01:20:00Z",
+              "2025-08-14T01:20:58Z"
+            ],
+            "S_u_current_mps": {
+              "type": "Measure",
+              "values": [
+                -0.030755944550037384,
+                -0.030755944550037384,
+                -0.030755944550037384,
+                -0.030755944550037384
+              ],
+              "interpolation": "Linear"
+            },
+            "S_v_current_mps": {
+              "type": "Measure",
+              "values": [
+                -0.02693667635321617,
+                -0.02693667635321617,
+                -0.02693667635321617,
+                -0.02693667635321617
+              ],
+              "interpolation": "Linear"
+            },
+            "S_effective_speed_mps": {
+              "type": "Measure",
+              "values": [
+                3.5625583312758726,
+                3.562508818392011,
+                3.5620167442133086,
+                3.574171323646784
+              ],
+              "interpolation": "Linear"
+            }
+          }

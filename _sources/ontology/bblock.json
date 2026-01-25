@@ -1,0 +1,21 @@
+{
+  "name": "Moving Features ontology",
+  "highlighted": true,
+  "title": "Ontology describing the elements of the Moving Features Schema",
+  "description": "Derived from MF-JSON schema documentation.",
+  "status": "under-development",
+  "version": "1.0.0",
+  "itemClass": "model",
+  "dependsOn": [
+  ],
+  "sources": [
+    {
+      "title": "Moving Features Ontology",
+      "link": "https://marcus-to-doc"
+    }
+  ],
+  "rules": [
+  ],
+  "dateTimeAddition": "2025-06-12T00:00:00Z",
+  "dateOfLastChange": "2025-06-12"
+}

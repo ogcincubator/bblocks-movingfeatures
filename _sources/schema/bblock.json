@@ -1,0 +1,21 @@
+{
+  "name": "Moving Feature Schema",
+  "abstract": "A Moving Feature profile of OGC FG-JSON based on MF-JSON moving features model - but with explicit reuse of common components.",
+  "status": "under-development",
+  "dateTimeAddition": "2023-05-19T00:00:00Z",
+  "itemClass": "schema",
+  "register": "isc",
+  "version": "1.0",
+  "dateOfLastChange": "2023-05-19",
+  "sources": [
+  ],
+  "maturity": "development",
+  "scope": "unstable",
+  "dependsOn": [
+    "ogc.geo.moving-features.ontology"
+  ],
+  "tags": [
+    "prov"],
+  "group": "Entities",
+  "highlighted": true
+}

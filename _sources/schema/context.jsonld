@@ -1,0 +1,125 @@
+{
+    "@context": {
+        "@version": 1.1,
+        "@base": "https://w3id.org/ogc/movingfeatures/prism/",
+        "@vocab": "https://w3id.org/ogc/movingfeatures#",
+
+        "mf": "https://w3id.org/ogc/movingfeatures/",
+        "time": "http://www.w3.org/2006/time#",
+        "xsd": "http://www.w3.org/2001/XMLSchema#",
+        "dcterms": "http://purl.org/dc/terms/",
+
+
+        "MovingFeature": {
+            "@id": "mf:MovingFeature",
+            "@type": "@id"
+        },
+
+        "temporalGeometry": {
+            "@id": "mf:hasTemporalGeometry",
+            "@type": "@id",
+            "@container": "@set"
+        },
+
+        "temporalProperties": {
+            "@id": "mf:hasTemporalProperty",
+            "@type": "@id",
+            "@container": "@set"
+        },
+
+        "tempRefSys": {
+            "@id": "mf:hasTRS",
+            "@type": "@id"
+        },
+
+        "prism": {
+            "@id": "mf:hasFoliation",
+            "@type": "@id"
+        },
+
+        "foliation": {
+            "@id": "mf:hasFoliation",
+            "@type": "@id"
+        },
+
+        "leaves": {
+            "@id": "mf:hasLeaf",
+            "@type": "@id",
+            "@container": "@list"
+        },
+
+        "leaf": {
+            "@id": "mf:hasLeaf",
+            "@type": "@id"
+        },
+
+
+
+        "times": {
+            "@id": "mf:times",
+            "@type": "xsd:double",
+            "@container": "@list"
+        },
+
+        "datetimes": {
+            "@id": "mf:datetimes",
+            "@type": "xsd:dateTime",
+            "@container": "@list"
+        },
+
+        "interpolation": {
+            "@id": "mf:interpolation",
+            "@type": "xsd:string"
+        },
+
+
+        "atTime": {
+            "@id": "mf:atTime",
+            "@type": "xsd:dateTime"
+        },
+
+        "validTime": {
+            "@id": "mf:validTime",
+            "@type": "@id"
+        },
+
+        "orientations": {
+            "@id": "mf:orientations",
+            "@type": "@id"
+        },
+
+        "values": {
+            "@id": "mf:values",
+            "@container": "@list"
+        },
+
+        "form": {
+            "@id": "mf:form",
+            "@type": "xsd:string"
+        },
+
+        "measure": {
+            "@id": "mf:measure",
+            "@type": "xsd:double"
+        },
+
+        "MovingPoint": "mf:MovingPoint",
+        "MovingLineString": "mf:MovingLineString",
+        "MovingPolygon": "mf:MovingPolygon",
+
+        "Prism": "mf:Prism",
+        "TemporalGeometry": "mf:TemporalGeometry",
+        "Foliation": "mf:Foliation",
+        "Leaf": "mf:Leaf",
+        "ParametricValues": "mf:ParametricValues",
+
+        "Linear": "http://www.opengis.net/def/interpolation/Linear",
+        "Step": "http://www.opengis.net/def/interpolation/Step",
+        "Discrete": "http://www.opengis.net/def/interpolation/Discrete",
+
+        "Timestamp": "http://www.opengis.net/def/param/Timestamp",
+        "Measure": "http://www.opengis.net/def/param/Measure"
+
+
+    }
+}

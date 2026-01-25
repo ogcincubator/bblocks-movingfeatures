@@ -1,0 +1,224 @@
+# OGC Moving Features Ontology
+# Namespace: https://w3id.org/ogc/movingfeatures#
+# Prefix: mf
+
+@prefix mf: <https://w3id.org/ogc/movingfeatures/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# Ontology metadata
+mf: rdf:type owl:Ontology ;
+    dcterms:title "OGC Moving Features Ontology"@en ;
+    dcterms:description "An ontology for representing moving features, their temporal geometries, trajectories, and prisms according to the OGC Moving Features standard."@en ;
+    dcterms:creator "Generated for OGC Moving Features JSON encoding" ;
+    owl:versionInfo "1.0" ;
+    dcterms:created "2024"^^xsd:gYear ;
+    rdfs:seeAlso <https://docs.ogc.org/is/19-045r3/19-045r3.html> .
+
+# Core Classes
+
+mf:MovingFeature rdf:type owl:Class ;
+    rdfs:label "Moving Feature"@en ;
+    rdfs:comment "A feature that moves along a trajectory and/or changes its spatial or non-spatial attributes over time."@en ;
+    rdfs:subClassOf geo:Feature .
+
+mf:TemporalGeometry rdf:type owl:Class ;
+    rdfs:label "Temporal Geometry"@en ;
+    rdfs:comment "A geometry that represents the movement of a moving feature, i.e., changes of position over time."@en ;
+    rdfs:subClassOf geo:Geometry .
+
+mf:Trajectory rdf:type owl:Class ;
+    rdfs:label "Trajectory"@en ;
+    rdfs:comment "A curve that represents the path of movement of a point feature over time."@en ;
+    rdfs:subClassOf mf:TemporalGeometry .
+
+mf:Prism rdf:type owl:Class ;
+    rdfs:label "Prism"@en ;
+    rdfs:comment "A temporal geometry representing the movement and/or deformation of a geometry over time, creating a prism-like shape in spacetime."@en ;
+    rdfs:subClassOf mf:TemporalGeometry .
+
+mf:Foliation rdf:type owl:Class ;
+    rdfs:label "Foliation"@en ;
+    rdfs:comment "A set of leaves (geometry instances at specific times) that together form a prism."@en ;
+    rdfs:subClassOf owl:Thing .
+
+mf:Leaf rdf:type owl:Class ;
+    rdfs:label "Leaf"@en ;
+    rdfs:comment "A geometry instance at a specific time within a foliation."@en ;
+    rdfs:subClassOf geo:Geometry .
+
+mf:TemporalProperty rdf:type owl:Class ;
+    rdfs:label "Temporal Property"@en ;
+    rdfs:comment "A property whose value changes over time."@en ;
+    rdfs:subClassOf sosa:ObservableProperty .
+
+mf:ParametricValues rdf:type owl:Class ;
+    rdfs:label "Parametric Values"@en ;
+    rdfs:comment "A collection of values associated with temporal parameters."@en ;
+    rdfs:subClassOf owl:Thing .
+
+# Reference System Classes
+
+mf:CoordinateReferenceSystem rdf:type owl:Class ;
+    rdfs:label "Coordinate Reference System"@en ;
+    rdfs:comment "A coordinate reference system for spatial coordinates."@en ;
+    rdfs:subClassOf owl:Thing .
+
+mf:TemporalReferenceSystem rdf:type owl:Class ;
+    rdfs:label "Temporal Reference System"@en ;
+    rdfs:comment "A temporal reference system for time coordinates."@en ;
+    rdfs:subClassOf time:TemporalReferenceSystem .
+
+# Trajectory-specific Classes
+
+mf:LinearTrajectory rdf:type owl:Class ;
+    rdfs:label "Linear Trajectory"@en ;
+    rdfs:comment "A trajectory represented as linear interpolation between discrete points."@en ;
+    rdfs:subClassOf mf:Trajectory .
+
+# Prism-specific Classes
+
+mf:MovingPoint rdf:type owl:Class ;
+    rdfs:label "Moving Point"@en ;
+    rdfs:comment "A point feature that moves over time."@en ;
+    rdfs:subClassOf mf:MovingFeature .
+
+mf:MovingLineString rdf:type owl:Class ;
+    rdfs:label "Moving LineString"@en ;
+    rdfs:comment "A linestring feature that moves and/or deforms over time."@en ;
+    rdfs:subClassOf mf:MovingFeature .
+
+mf:MovingPolygon rdf:type owl:Class ;
+    rdfs:label "Moving Polygon"@en ;
+    rdfs:comment "A polygon feature that moves and/or deforms over time."@en ;
+    rdfs:subClassOf mf:MovingFeature .
+
+# Object Properties
+
+mf:hasTemporalGeometry rdf:type owl:ObjectProperty ;
+    rdfs:label "has temporal geometry"@en ;
+    rdfs:comment "Relates a moving feature to its temporal geometry."@en ;
+    rdfs:domain mf:MovingFeature ;
+    rdfs:range mf:TemporalGeometry .
+
+mf:hasTemporalProperty rdf:type owl:ObjectProperty ;
+    rdfs:label "has temporal property"@en ;
+    rdfs:comment "Relates a moving feature to a temporal property."@en ;
+    rdfs:domain mf:MovingFeature ;
+    rdfs:range mf:TemporalProperty .
+
+mf:hasCRS rdf:type owl:ObjectProperty ;
+    rdfs:label "has coordinate reference system"@en ;
+    rdfs:comment "Relates a temporal geometry to its coordinate reference system."@en ;
+    rdfs:domain mf:TemporalGeometry ;
+    rdfs:range mf:CoordinateReferenceSystem .
+
+mf:hasTRS rdf:type owl:ObjectProperty ;
+    rdfs:label "has temporal reference system"@en ;
+    rdfs:comment "Relates a temporal geometry to its temporal reference system."@en ;
+    rdfs:domain mf:TemporalGeometry ;
+    rdfs:range mf:TemporalReferenceSystem .
+
+mf:hasFoliation rdf:type owl:ObjectProperty ;
+    rdfs:label "has foliation"@en ;
+    rdfs:comment "Relates a prism to its foliation."@en ;
+    rdfs:domain mf:Prism ;
+    rdfs:range mf:Foliation .
+
+mf:hasLeaf rdf:type owl:ObjectProperty ;
+    rdfs:label "has leaf"@en ;
+    rdfs:comment "Relates a foliation to a leaf geometry."@en ;
+    rdfs:domain mf:Foliation ;
+    rdfs:range mf:Leaf .
+
+mf:hasGeometry rdf:type owl:ObjectProperty ;
+    rdfs:label "has geometry"@en ;
+    rdfs:comment "Relates a leaf to its geometry."@en ;
+    rdfs:domain mf:Leaf ;
+    rdfs:range geo:Geometry .
+
+mf:hasParametricValues rdf:type owl:ObjectProperty ;
+    rdfs:label "has parametric values"@en ;
+    rdfs:comment "Relates a temporal property to its parametric values."@en ;
+
+    rdfs:range mf:ParametricValues .
+
+# Data Properties
+
+mf:temporalExtent rdf:type owl:DatatypeProperty ;
+    rdfs:label "temporal extent"@en ;
+    rdfs:comment "The temporal extent of a moving feature."@en ;
+
+    rdfs:range xsd:string .
+
+mf:interpolation rdf:type owl:DatatypeProperty ;
+    rdfs:label "interpolation"@en ;
+    rdfs:comment "The interpolation method used for temporal geometry."@en ;
+    rdfs:domain mf:TemporalGeometry ;
+    rdfs:range xsd:string .
+
+mf:coordinates rdf:type owl:DatatypeProperty ;
+    rdfs:label "coordinates"@en ;
+    rdfs:comment "The coordinate array of a geometry."@en ;
+    rdfs:domain geo:Geometry .
+
+mf:times rdf:type owl:DatatypeProperty ;
+    rdfs:label "times"@en ;
+    rdfs:comment "The time parameter array."@en ;
+    rdfs:domain mf:TemporalGeometry .
+
+mf:datetimes rdf:type owl:DatatypeProperty ;
+    rdfs:label "datetimes"@en ;
+    rdfs:comment "The datetime array for temporal coordinates."@en ;
+    rdfs:domain mf:TemporalGeometry .
+
+mf:values rdf:type owl:DatatypeProperty ;
+    rdfs:label "values"@en ;
+    rdfs:comment "The values array for parametric values."@en ;
+    rdfs:domain mf:ParametricValues .
+
+mf:measure rdf:type owl:DatatypeProperty ;
+    rdfs:label "measure"@en ;
+    rdfs:comment "A measure value associated with a temporal property."@en ;
+    rdfs:domain mf:TemporalProperty ;
+    rdfs:range xsd:double .
+
+mf:form rdf:type owl:DatatypeProperty ;
+    rdfs:label "form"@en ;
+    rdfs:comment "The form of parametric values (e.g., Timestamp, Measure)."@en ;
+    rdfs:domain mf:ParametricValues ;
+    rdfs:range xsd:string .
+
+# Temporal Properties
+
+mf:atTime rdf:type owl:DatatypeProperty ;
+    rdfs:label "at time"@en ;
+    rdfs:comment "The time instant associated with a leaf geometry."@en ;
+    rdfs:domain mf:Leaf ;
+    rdfs:range xsd:dateTime .
+
+mf:validTime rdf:type owl:ObjectProperty ;
+    rdfs:label "valid time"@en ;
+    rdfs:comment "The time period during which a temporal property is valid."@en ;
+    rdfs:domain mf:TemporalProperty ;
+    rdfs:range time:TemporalEntity .
+
+# Feature Identification
+
+mf:featureId rdf:type owl:DatatypeProperty ;
+    rdfs:label "feature identifier"@en ;
+    rdfs:comment "A unique identifier for a moving feature."@en ;
+    rdfs:domain mf:MovingFeature ;
+    rdfs:range xsd:string .
+
+mf:type rdf:type owl:DatatypeProperty ;
+    rdfs:label "type"@en ;
+    rdfs:comment "The type designation of a moving feature or temporal geometry."@en ;
+    rdfs:range xsd:string .
