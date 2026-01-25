@@ -1,0 +1,44 @@
+{
+  "@context": [
+    {
+      "mydata": "http://example.com/datasets/"
+    },
+    "https://ogcincubator.github.io/bblocks-movingfeatures/build/annotated/geo/moving-features/schema/context.jsonld"
+  ],
+  "datetimes": [
+    "2025-08-14T01:00:01Z",
+    "2025-08-14T01:10:00Z",
+    "2025-08-14T01:20:00Z",
+    "2025-08-14T01:20:58Z"
+  ],
+  "S_u_current_mps": {
+    "type": "Measure",
+    "values": [
+      -0.030755944550037384,
+      -0.030755944550037384,
+      -0.030755944550037384,
+      -0.030755944550037384
+    ],
+    "interpolation": "Linear"
+  },
+  "S_v_current_mps": {
+    "type": "Measure",
+    "values": [
+      -0.02693667635321617,
+      -0.02693667635321617,
+      -0.02693667635321617,
+      -0.02693667635321617
+    ],
+    "interpolation": "Linear"
+  },
+  "S_effective_speed_mps": {
+    "type": "Measure",
+    "values": [
+      3.5625583312758726,
+      3.562508818392011,
+      3.5620167442133086,
+      3.574171323646784
+    ],
+    "interpolation": "Linear"
+  }
+}

@@ -1,8 +1,8 @@
 {
-  "name": "My OGC Building Blocks repository",
-  "abstract": "This is an example text for the abstract. It should be short and to the point.\nA \"Tell me more\" link will appear if there is an additional description with a longer explanation.\n",
-  "description": "The description can be longer. Both **the abstract** *and the description* support Markdown,\nincluding [links](https://google.es).\n",
-  "modified": "2026-01-25T03:29:08.188720",
+  "name": "OGC Moving Features",
+  "abstract": "OGC Moving Features - testbed version for alignment with JSON-FG\n",
+  "description": "Slightly modified from MV 1.1 Prism to conform to JSON-FG model.\n",
+  "modified": "2026-01-25T03:57:30.606785",
   "tooling": {
     "bblocks-postprocess": {
       "commitId": "\"da938c570c326dad590b43582182bcf06cc63198",
@@ -10,146 +10,123 @@
       "date": "2026-01-19T11:49:34+00:00\""
     }
   },
-  "gitRepository": "https://github.com/ogcincubator/ogcapi-movingfeatures",
-  "gitHubRepository": "https://github.com/ogcincubator/ogcapi-movingfeatures/blob/master/",
-  "baseURL": "https://ogcincubator.github.io/ogcapi-movingfeatures/",
-  "viewerURL": "https://ogcincubator.github.io/ogcapi-movingfeatures/",
-  "validationReport": "https://ogcincubator.github.io/ogcapi-movingfeatures/build/tests/report.html",
-  "validationReportJson": "https://ogcincubator.github.io/ogcapi-movingfeatures/build/tests/report.json",
+  "gitRepository": "https://github.com/ogcincubator/bblocks-movingfeatures",
+  "gitHubRepository": "https://github.com/ogcincubator/bblocks-movingfeatures/blob/master/",
+  "baseURL": "https://ogcincubator.github.io/bblocks-movingfeatures/",
+  "viewerURL": "https://ogcincubator.github.io/bblocks-movingfeatures/",
+  "validationReport": "https://ogcincubator.github.io/bblocks-movingfeatures/build/tests/report.html",
+  "validationReportJson": "https://ogcincubator.github.io/bblocks-movingfeatures/build/tests/report.json",
   "imports": [
     "https://opengeospatial.github.io/bblocks/register.json"
   ],
   "bblocks": [
     {
-      "itemIdentifier": "ogc.bbr.template.mySchema",
-      "$schema": "metaschema.yaml",
-      "name": "My Schema",
-      "abstract": "An example schema defining the set of properties of any type of object.",
+      "itemIdentifier": "ogc.geo.moving-features.ontology",
+      "name": "Moving Features ontology",
+      "highlighted": true,
+      "title": "Ontology describing the elements of the Moving Features Schema",
+      "description": "Derived from MF-JSON schema documentation.",
       "status": "under-development",
-      "dateTimeAddition": "2023-04-05T00:00:00Z",
-      "itemClass": "schema",
-      "register": "ogc-building-block-register",
-      "version": "0.1",
-      "dateOfLastChange": "2025-09-08",
-      "link": "https://github.com/opengeospatial/bblock-template",
+      "version": "1.0.0",
+      "itemClass": "model",
+      "dependsOn": [],
       "sources": [
         {
-          "title": "Sample source document",
-          "link": "https://example.com/sources/1"
+          "title": "Moving Features Ontology",
+          "link": "https://marcus-to-doc"
         }
       ],
-      "maturity": "mature",
-      "scope": "unstable",
-      "tags": [
-        "templates"
-      ],
-      "shaclShapes": {
-        "ogc.bbr.template.mySchema": [
-          "https://ogcincubator.github.io/ogcapi-movingfeatures/_sources/mySchema/rules.shacl"
-        ]
-      },
-      "ldContext": "https://ogcincubator.github.io/ogcapi-movingfeatures/build/annotated/bbr/template/mySchema/context.jsonld",
-      "schema": {
-        "application/yaml": "https://ogcincubator.github.io/ogcapi-movingfeatures/build/annotated/bbr/template/mySchema/schema.yaml",
-        "application/json": "https://ogcincubator.github.io/ogcapi-movingfeatures/build/annotated/bbr/template/mySchema/schema.json"
-      },
-      "sourceSchema": "https://ogcincubator.github.io/ogcapi-movingfeatures/_sources/mySchema/schema.yaml",
-      "sourceLdContext": "https://ogcincubator.github.io/ogcapi-movingfeatures/_sources/mySchema/context.jsonld",
-      "sourceFiles": "https://ogcincubator.github.io/ogcapi-movingfeatures/_sources/mySchema/",
+      "rules": [],
+      "dateTimeAddition": "2025-06-12T00:00:00Z",
+      "dateOfLastChange": "2026-01-25",
+      "shaclShapes": {},
+      "ontology": "https://ogcincubator.github.io/bblocks-movingfeatures/build/annotated/geo/moving-features/ontology/ontology.ttl",
+      "sourceFiles": "https://ogcincubator.github.io/bblocks-movingfeatures/_sources/ontology/",
       "rdfData": [],
       "validationPassed": true,
-      "testOutputs": "https://github.com/ogcincubator/ogcapi-movingfeatures/blob/master/build/tests/bbr/template/mySchema/",
       "documentation": {
         "markdown": {
           "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/ogcapi-movingfeatures/build/generateddocs/markdown/bbr/template/mySchema/index.md"
+          "url": "https://ogcincubator.github.io/bblocks-movingfeatures/build/generateddocs/markdown/geo/moving-features/ontology/index.md"
         },
         "json-full": {
           "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/ogcapi-movingfeatures/build/generateddocs/json-full/bbr/template/mySchema/index.json"
+          "url": "https://ogcincubator.github.io/bblocks-movingfeatures/build/generateddocs/json-full/geo/moving-features/ontology/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
-          "url": "https://ogcincubator.github.io/ogcapi-movingfeatures/bblock/ogc.bbr.template.mySchema"
+          "url": "https://ogcincubator.github.io/bblocks-movingfeatures/bblock/ogc.geo.moving-features.ontology"
         }
       }
     },
     {
-      "itemIdentifier": "ogc.bbr.template.myFeature",
-      "name": "Custom Feature",
-      "abstract": "This examples shows a simple customisation for OGC API Feature schemas",
+      "itemIdentifier": "ogc.geo.moving-features.schema",
+      "name": "Moving Feature Schema",
+      "abstract": "A Moving Feature profile of OGC FG-JSON based on MF-JSON moving features model - but with explicit reuse of common components.",
       "status": "under-development",
       "dateTimeAddition": "2023-05-19T00:00:00Z",
       "itemClass": "schema",
-      "register": "ogc-building-block-examples",
+      "register": "isc",
       "version": "1.0",
-      "dateOfLastChange": "2025-09-08",
-      "sources": [
-        {
-          "title": "OGC API - Features, Part 1, 7.16.2: Feature Response",
-          "link": "https://docs.ogc.org/is/17-069r3/17-069r3.html#_response_7"
-        }
-      ],
+      "dateOfLastChange": "2026-01-25",
+      "sources": [],
       "maturity": "development",
       "scope": "unstable",
       "dependsOn": [
-        "ogc.bbr.template.mySchema",
-        "ogc.geo.features.feature"
+        "ogc.geo.moving-features.ontology",
+        "ogc.geo.json-fg.featureCollection-lenient",
+        "ogc.geo.json-fg.feature-lenient"
       ],
       "tags": [
-        "feature",
-        "examples"
+        "prov"
       ],
-      "group": "Examples",
+      "group": "Entities",
       "highlighted": true,
-      "shaclShapes": {
-        "ogc.bbr.template.mySchema": [
-          "https://ogcincubator.github.io/ogcapi-movingfeatures/_sources/mySchema/rules.shacl"
-        ]
-      },
+      "shaclShapes": {},
+      "ldContext": "https://ogcincubator.github.io/bblocks-movingfeatures/build/annotated/geo/moving-features/schema/context.jsonld",
       "schema": {
-        "application/yaml": "https://ogcincubator.github.io/ogcapi-movingfeatures/build/annotated/bbr/template/myFeature/schema.yaml",
-        "application/json": "https://ogcincubator.github.io/ogcapi-movingfeatures/build/annotated/bbr/template/myFeature/schema.json"
+        "application/yaml": "https://ogcincubator.github.io/bblocks-movingfeatures/build/annotated/geo/moving-features/schema/schema.yaml",
+        "application/json": "https://ogcincubator.github.io/bblocks-movingfeatures/build/annotated/geo/moving-features/schema/schema.json"
       },
-      "sourceSchema": "https://ogcincubator.github.io/ogcapi-movingfeatures/_sources/myFeature/schema.yaml",
-      "ldContext": "https://ogcincubator.github.io/ogcapi-movingfeatures/build/annotated/bbr/template/myFeature/context.jsonld",
-      "sourceFiles": "https://ogcincubator.github.io/ogcapi-movingfeatures/_sources/myFeature/",
+      "sourceSchema": "https://ogcincubator.github.io/bblocks-movingfeatures/_sources/schema/schema.json",
+      "sourceLdContext": "https://ogcincubator.github.io/bblocks-movingfeatures/_sources/schema/context.jsonld",
+      "sourceFiles": "https://ogcincubator.github.io/bblocks-movingfeatures/_sources/schema/",
       "rdfData": [],
       "validationPassed": true,
-      "testOutputs": "https://github.com/ogcincubator/ogcapi-movingfeatures/blob/master/build/tests/bbr/template/myFeature/",
+      "testOutputs": "https://github.com/ogcincubator/bblocks-movingfeatures/blob/master/build/tests/geo/moving-features/schema/",
       "documentation": {
         "markdown": {
           "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/ogcapi-movingfeatures/build/generateddocs/markdown/bbr/template/myFeature/index.md"
+          "url": "https://ogcincubator.github.io/bblocks-movingfeatures/build/generateddocs/markdown/geo/moving-features/schema/index.md"
         },
         "json-full": {
           "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/ogcapi-movingfeatures/build/generateddocs/json-full/bbr/template/myFeature/index.json"
+          "url": "https://ogcincubator.github.io/bblocks-movingfeatures/build/generateddocs/json-full/geo/moving-features/schema/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
-          "url": "https://ogcincubator.github.io/ogcapi-movingfeatures/bblock/ogc.bbr.template.myFeature"
+          "url": "https://ogcincubator.github.io/bblocks-movingfeatures/bblock/ogc.geo.moving-features.schema"
         }
       }
     }
   ],
-  "remoteCacheDir": "https://ogcincubator.github.io/ogcapi-movingfeatures/build/annotated/_cache",
+  "remoteCacheDir": "https://ogcincubator.github.io/bblocks-movingfeatures/build/annotated/_cache",
   "links": [
     {
       "rel": "self",
-      "href": "https://ogcincubator.github.io/ogcapi-movingfeatures/build/register.json",
+      "href": "https://ogcincubator.github.io/bblocks-movingfeatures/build/register.json",
       "type": "application/json",
       "title": "This Building Blocks Register in JSON format"
     },
     {
       "rel": "self",
-      "href": "https://ogcincubator.github.io/ogcapi-movingfeatures/build/bblocks.ttl",
+      "href": "https://ogcincubator.github.io/bblocks-movingfeatures/build/bblocks.ttl",
       "type": "text/turtle",
       "title": "This Building Blocks Register in RDF Turtle format"
     },
     {
       "rel": "self",
-      "href": "https://ogcincubator.github.io/ogcapi-movingfeatures/build/bblocks.jsonld",
+      "href": "https://ogcincubator.github.io/bblocks-movingfeatures/build/bblocks.jsonld",
       "type": "application/ld+json",
       "title": "This Building Blocks Register in JSON-LD format"
     }

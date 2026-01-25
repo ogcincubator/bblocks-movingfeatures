@@ -6,223 +6,44 @@
     "result": true
   },
   "bblocks": {
-    "ogc.bbr.template.mySchema": {
-      "title": "Validation report for ogc.bbr.template.mySchema - My Schema",
-      "bblockName": "My Schema",
-      "bblockId": "ogc.bbr.template.mySchema",
-      "generated": "2026-01-25T03:29:09.221885+00:00",
+    "ogc.geo.moving-features.ontology": {
+      "title": "Validation report for ogc.geo.moving-features.ontology - Moving Features ontology",
+      "bblockName": "Moving Features ontology",
+      "bblockId": "ogc.geo.moving-features.ontology",
+      "generated": "2026-01-25T03:57:34.163258+00:00",
       "result": true,
-      "items": [
-        {
-          "source": {
-            "type": "TEST_RESOURCE",
-            "requireFail": true,
-            "filename": "_sources/mySchema/tests/rules-fail.json",
-            "url": "https://ogcincubator.github.io/ogcapi-movingfeatures/_sources/mySchema/tests/rules-fail.json",
-            "language": "json"
-          },
-          "result": true,
-          "sections": [
-            {
-              "name": "GENERAL",
-              "title": "General",
-              "entries": [
-                {
-                  "op": "require-fail",
-                  "isError": false,
-                  "message": "Test was expected to fail and it did."
-                }
-              ]
-            },
-            {
-              "name": "FILES",
-              "title": "Files",
-              "entries": [
-                {
-                  "isError": false,
-                  "message": "Using rules-fail.json from test resources"
-                },
-                {
-                  "op": "jsonld-uplift",
-                  "isError": false,
-                  "message": "JSON-LD context is present - uplifting"
-                },
-                {
-                  "op": "jsonld-create",
-                  "filename": "rules-fail.jsonld",
-                  "isError": false,
-                  "message": "Output JSON-LD rules-fail.jsonld created"
-                },
-                {
-                  "op": "ttl-create",
-                  "empty": false,
-                  "filename": "rules-fail.ttl",
-                  "size": 3,
-                  "isError": false,
-                  "message": "Output Turtle rules-fail.ttl created"
-                }
-              ]
-            },
-            {
-              "name": "JSON_SCHEMA",
-              "title": "JSON Schema",
-              "entries": [
-                {
-                  "op": "validation",
-                  "result": true,
-                  "isError": false,
-                  "message": "Validation passed"
-                }
-              ]
-            },
-            {
-              "name": "SHACL",
-              "title": "SHACL",
-              "entries": [
-                {
-                  "op": "shacl-report",
-                  "shaclFile": "_sources/mySchema/rules.shacl",
-                  "graph": "@prefix mynamespace: <http://example.org/ns1/> .\n@prefix ns1: <https://example.org/my-bb-model/> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode [ a mynamespace:aThing ;\n                    ns1:b 23 ;\n                    ns1:c 2.55e+01 ] ;\n            sh:resultMessage \"Value of [ ns1:b Literal(\\\"23\\\", datatype=xsd:integer) ; ns1:c Literal(\\\"25.5\\\", datatype=xsd:double) ; rdf:type mynamespace:aThing ]->ns1:b <= Literal(\\\"25.5\\\", datatype=xsd:double)\" ;\n            sh:resultPath ns1:c ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraintComponent sh:LessThanConstraintComponent ;\n            sh:sourceShape [ sh:lessThan ns1:b ;\n                    sh:path ns1:c ] ;\n            sh:value 2.55e+01 ] .\n\n",
-                  "isError": true,
-                  "message": "Validation result for _sources/mySchema/rules.shacl:\n  Validation Report\n  Conforms: False\n  Results (1):\n  Constraint Violation in LessThanConstraintComponent (http://www.w3.org/ns/shacl#LessThanConstraintComponent):\n  \tSeverity: sh:Violation\n  \tSource Shape: [ sh:lessThan ns1:b ; sh:path ns1:c ]\n  \tFocus Node: [ ns1:b Literal(\"23\", datatype=xsd:integer) ; ns1:c Literal(\"25.5\", datatype=xsd:double) ; rdf:type mynamespace:aThing ]\n  \tValue Node: Literal(\"25.5\", datatype=xsd:double)\n  \tResult Path: ns1:c\n  \tMessage: Value of [ ns1:b Literal(\"23\", datatype=xsd:integer) ; ns1:c Literal(\"25.5\", datatype=xsd:double) ; rdf:type mynamespace:aThing ]->ns1:b <= Literal(\"25.5\", datatype=xsd:double)\n  "
-                },
-                {
-                  "shaclFile": "_sources/mySchema/rules.shacl",
-                  "focusNodes": {
-                    "<https://www.ogc.org/rules/template/#testValues>": {
-                      "nodes": [
-                        "_:N0e31b4eef04447e6a881425dd4aead46"
-                      ]
-                    }
-                  },
-                  "isError": false,
-                  "message": "Focus nodes for _sources/mySchema/rules.shacl:\n - Shape <https://www.ogc.org/rules/template/#testValues>: _:N0e31b4eef04447e6a881425dd4aead46\n"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "source": {
-            "type": "EXAMPLE",
-            "requireFail": false,
-            "filename": "build/tests/bbr/template/mySchema/example_1_1.json",
-            "url": "https://ogcincubator.github.io/ogcapi-movingfeatures/build/tests/bbr/template/mySchema/example_1_1.json",
-            "exampleIndex": 1,
-            "snippetIndex": 1,
-            "language": "application/json"
-          },
-          "result": true,
-          "sections": [
-            {
-              "name": "FILES",
-              "title": "Files",
-              "entries": [
-                {
-                  "isError": false,
-                  "message": "Using example.json from examples"
-                },
-                {
-                  "op": "jsonld-uplift",
-                  "isError": false,
-                  "message": "JSON-LD context is present - uplifting"
-                },
-                {
-                  "op": "jsonld-create",
-                  "filename": "example_1_1.jsonld",
-                  "isError": false,
-                  "message": "Output JSON-LD example_1_1.jsonld created"
-                },
-                {
-                  "op": "ttl-create",
-                  "empty": false,
-                  "filename": "example_1_1.ttl",
-                  "size": 3,
-                  "isError": false,
-                  "message": "Output Turtle example_1_1.ttl created"
-                }
-              ]
-            },
-            {
-              "name": "JSON_SCHEMA",
-              "title": "JSON Schema",
-              "entries": [
-                {
-                  "op": "validation",
-                  "result": true,
-                  "isError": false,
-                  "message": "Validation passed"
-                }
-              ]
-            },
-            {
-              "name": "SHACL",
-              "title": "SHACL",
-              "entries": [
-                {
-                  "op": "shacl-report",
-                  "shaclFile": "_sources/mySchema/rules.shacl",
-                  "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
-                  "isError": false,
-                  "message": "Validation result for _sources/mySchema/rules.shacl:\n  Validation Report\n  Conforms: True\n  "
-                },
-                {
-                  "shaclFile": "_sources/mySchema/rules.shacl",
-                  "focusNodes": {
-                    "<https://www.ogc.org/rules/template/#testValues>": {
-                      "nodes": []
-                    }
-                  },
-                  "isError": false,
-                  "message": "Focus nodes for _sources/mySchema/rules.shacl:\n - Shape <https://www.ogc.org/rules/template/#testValues>: *none*\n"
-                }
-              ]
-            }
-          ]
-        }
-      ],
+      "items": [],
       "globalErrors": {},
       "counts": {
-        "total": 2,
-        "passed": 2,
+        "total": 0,
+        "passed": 0,
         "failed": 0
       }
     },
-    "ogc.bbr.template.myFeature": {
-      "title": "Validation report for ogc.bbr.template.myFeature - Custom Feature",
-      "bblockName": "Custom Feature",
-      "bblockId": "ogc.bbr.template.myFeature",
-      "generated": "2026-01-25T03:29:09.342255+00:00",
+    "ogc.geo.moving-features.schema": {
+      "title": "Validation report for ogc.geo.moving-features.schema - Moving Feature Schema",
+      "bblockName": "Moving Feature Schema",
+      "bblockId": "ogc.geo.moving-features.schema",
+      "generated": "2026-01-25T03:57:37.621564+00:00",
       "result": true,
       "items": [
         {
           "source": {
             "type": "TEST_RESOURCE",
-            "requireFail": true,
-            "filename": "_sources/myFeature/tests/feature-fail.json",
-            "url": "https://ogcincubator.github.io/ogcapi-movingfeatures/_sources/myFeature/tests/feature-fail.json",
+            "requireFail": false,
+            "filename": "_sources/schema/tests/null-temp-geom.json",
+            "url": "https://ogcincubator.github.io/bblocks-movingfeatures/_sources/schema/tests/null-temp-geom.json",
             "language": "json"
           },
           "result": true,
           "sections": [
-            {
-              "name": "GENERAL",
-              "title": "General",
-              "entries": [
-                {
-                  "op": "require-fail",
-                  "isError": false,
-                  "message": "Test was expected to fail and it did."
-                }
-              ]
-            },
             {
               "name": "FILES",
               "title": "Files",
               "entries": [
                 {
                   "isError": false,
-                  "message": "Using feature-fail.json from test resources"
+                  "message": "Using null-temp-geom.json from test resources"
                 },
                 {
                   "op": "jsonld-uplift",
@@ -231,17 +52,17 @@
                 },
                 {
                   "op": "jsonld-create",
-                  "filename": "feature-fail.jsonld",
+                  "filename": "null-temp-geom.jsonld",
                   "isError": false,
-                  "message": "Output JSON-LD feature-fail.jsonld created"
+                  "message": "Output JSON-LD null-temp-geom.jsonld created"
                 },
                 {
                   "op": "ttl-create",
                   "empty": false,
-                  "filename": "feature-fail.ttl",
-                  "size": 16,
+                  "filename": "null-temp-geom.ttl",
+                  "size": 169,
                   "isError": false,
-                  "message": "Output Turtle feature-fail.ttl created"
+                  "message": "Output Turtle null-temp-geom.ttl created"
                 }
               ]
             },
@@ -251,34 +72,9 @@
               "entries": [
                 {
                   "op": "validation",
-                  "result": false,
-                  "exception": "ValidationError",
-                  "errorMessage": "{'id': 'f1', 'type': 'Feature', 'geometry': {'type': 'LineString', 'coordinates': [[-111.67183507997295, 40.056709946862874], [-111.71, 40.156709946862875]]}, 'properties': {'notMyProp': 'Mandatory property not present example'}} is not valid under any of the given schemas",
-                  "isError": true,
-                  "message": "ValidationError: {'id': 'f1', 'type': 'Feature', 'geometry': {'type': 'LineString', 'coordinates': [[-111.67183507997295, 40.056709946862874], [-111.71, 40.156709946862875]]}, 'properties': {'notMyProp': 'Mandatory property not present example'}} is not valid under any of the given schemas\n\nFailed validating 'anyOf' in schema:\n    {'$defs': {'MyFeature': {'allOf': [{'$ref': 'https://opengeospatial.github.io/bblocks/annotated-schemas/geo/features/feature/schema.yaml'},\n                                       {'properties': {'properties': {'$ref': 'https://ogcincubator.github.io/ogcapi-movingfeatures/build/annotated/bbr/template/mySchema/schema.yaml'}}}]}},\n     '$schema': 'https://json-schema.org/draft/2020-12/schema',\n     'anyOf': [{'$ref': '#/$defs/MyFeature'}],\n     'description': 'Example of a simple GeoJSON Feature specialisation'}\n\nOn instance:\n    {'geometry': {'coordinates': [[-111.67183507997295, 40.056709946862874],\n                                  [-111.71, 40.156709946862875]],\n                  'type': 'LineString'},\n     'id': 'f1',\n     'properties': {'notMyProp': 'Mandatory property not present example'},\n     'type': 'Feature'}"
-                }
-              ]
-            },
-            {
-              "name": "SHACL",
-              "title": "SHACL",
-              "entries": [
-                {
-                  "op": "shacl-report",
-                  "shaclFile": "_sources/mySchema/rules.shacl",
-                  "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+                  "result": true,
                   "isError": false,
-                  "message": "Validation result for _sources/mySchema/rules.shacl:\n  Validation Report\n  Conforms: True\n  "
-                },
-                {
-                  "shaclFile": "_sources/mySchema/rules.shacl",
-                  "focusNodes": {
-                    "<https://www.ogc.org/rules/template/#testValues>": {
-                      "nodes": []
-                    }
-                  },
-                  "isError": false,
-                  "message": "Focus nodes for _sources/mySchema/rules.shacl:\n - Shape <https://www.ogc.org/rules/template/#testValues>: *none*\n"
+                  "message": "Validation passed"
                 }
               ]
             }
@@ -288,8 +84,8 @@
           "source": {
             "type": "EXAMPLE",
             "requireFail": false,
-            "filename": "build/tests/bbr/template/myFeature/example_1_1.json",
-            "url": "https://ogcincubator.github.io/ogcapi-movingfeatures/build/tests/bbr/template/myFeature/example_1_1.json",
+            "filename": "build/tests/geo/moving-features/schema/example_1_1.json",
+            "url": "https://ogcincubator.github.io/bblocks-movingfeatures/build/tests/geo/moving-features/schema/example_1_1.json",
             "exampleIndex": 1,
             "snippetIndex": 1,
             "language": "application/json"
@@ -302,7 +98,7 @@
               "entries": [
                 {
                   "isError": false,
-                  "message": "Using examples/feature.json from examples"
+                  "message": "Using examples/fish-track.json from examples"
                 },
                 {
                   "op": "jsonld-uplift",
@@ -319,7 +115,7 @@
                   "op": "ttl-create",
                   "empty": false,
                   "filename": "example_1_1.ttl",
-                  "size": 16,
+                  "size": 163,
                   "isError": false,
                   "message": "Output Turtle example_1_1.ttl created"
                 }
@@ -336,29 +132,6 @@
                   "message": "Validation passed"
                 }
               ]
-            },
-            {
-              "name": "SHACL",
-              "title": "SHACL",
-              "entries": [
-                {
-                  "op": "shacl-report",
-                  "shaclFile": "_sources/mySchema/rules.shacl",
-                  "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
-                  "isError": false,
-                  "message": "Validation result for _sources/mySchema/rules.shacl:\n  Validation Report\n  Conforms: True\n  "
-                },
-                {
-                  "shaclFile": "_sources/mySchema/rules.shacl",
-                  "focusNodes": {
-                    "<https://www.ogc.org/rules/template/#testValues>": {
-                      "nodes": []
-                    }
-                  },
-                  "isError": false,
-                  "message": "Focus nodes for _sources/mySchema/rules.shacl:\n - Shape <https://www.ogc.org/rules/template/#testValues>: *none*\n"
-                }
-              ]
             }
           ]
         },
@@ -366,11 +139,11 @@
           "source": {
             "type": "EXAMPLE",
             "requireFail": false,
-            "filename": "build/tests/bbr/template/myFeature/example_1_2.yaml",
-            "url": "https://ogcincubator.github.io/ogcapi-movingfeatures/build/tests/bbr/template/myFeature/example_1_2.yaml",
-            "exampleIndex": 1,
-            "snippetIndex": 2,
-            "language": "application/x-yaml"
+            "filename": "build/tests/geo/moving-features/schema/example_2_1.json",
+            "url": "https://ogcincubator.github.io/bblocks-movingfeatures/build/tests/geo/moving-features/schema/example_2_1.json",
+            "exampleIndex": 2,
+            "snippetIndex": 1,
+            "language": "application/json"
           },
           "result": true,
           "sections": [
@@ -380,7 +153,26 @@
               "entries": [
                 {
                   "isError": false,
-                  "message": "Using example_1_2.yaml from examples"
+                  "message": "Using example_2_1.json from examples"
+                },
+                {
+                  "op": "jsonld-uplift",
+                  "isError": false,
+                  "message": "JSON-LD context is present - uplifting"
+                },
+                {
+                  "op": "jsonld-create",
+                  "filename": "example_2_1.jsonld",
+                  "isError": false,
+                  "message": "Output JSON-LD example_2_1.jsonld created"
+                },
+                {
+                  "op": "ttl-create",
+                  "empty": false,
+                  "filename": "example_2_1.ttl",
+                  "size": 45,
+                  "isError": false,
+                  "message": "Output Turtle example_2_1.ttl created"
                 }
               ]
             },
@@ -388,6 +180,11 @@
               "name": "JSON_SCHEMA",
               "title": "JSON Schema",
               "entries": [
+                {
+                  "filename": "#parametricValues",
+                  "isError": false,
+                  "message": "Using the following JSON Schema: #parametricValues"
+                },
                 {
                   "op": "validation",
                   "result": true,
