@@ -1,0 +1,13 @@
+Validation report for ogc.geo.moving-features.schema - Moving Feature Schema
+Generated 2026-01-25T07:01:21.166050+00:00
+=== Files ===
+Using null-temp-geom.json from test resources
+JSON-LD context is present - uplifting
+Output JSON-LD null-temp-geom.jsonld created
+Output Turtle null-temp-geom.ttl created
+=== End Files ===
+
+=== JSON Schema ===
+Validation passed
+=== End JSON Schema ===
+

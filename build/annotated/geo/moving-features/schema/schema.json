@@ -634,28 +634,18 @@
       "$anchor": "namedTRS"
     }
   },
-  "oneOf": [
+  "anyOf": [
     {
       "$ref": "#/$defs/movingFeatureCollection"
     },
     {
-      "$ref": "#/$defs/movingFeatureCollection"
+      "$ref": "#/$defs/movingFeature"
     }
   ],
   "x-jsonld-extra-terms": {
     "MovingFeature": {
       "x-jsonld-id": "https://w3id.org/ogc/movingfeatures/MovingFeature",
       "x-jsonld-type": "@id"
-    },
-    "temporalGeometry": {
-      "x-jsonld-id": "https://w3id.org/ogc/movingfeatures/hasTemporalGeometry",
-      "x-jsonld-type": "@id",
-      "x-jsonld-container": "@set"
-    },
-    "temporalProperties": {
-      "x-jsonld-id": "https://w3id.org/ogc/movingfeatures/hasTemporalProperty",
-      "x-jsonld-type": "@id",
-      "x-jsonld-container": "@set"
     },
     "prism": {
       "x-jsonld-id": "https://w3id.org/ogc/movingfeatures/hasFoliation",

@@ -1,5 +1,5 @@
 Validation report for ogc.geo.moving-features.schema - Moving Feature Schema
-Generated 2026-01-25T06:44:26.869795+00:00
+Generated 2026-01-25T07:01:21.199459+00:00
 === Files ===
 Using example_2_1.json from examples
 JSON-LD context is present - uplifting

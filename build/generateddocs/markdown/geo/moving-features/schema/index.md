@@ -510,16 +510,16 @@ A path a fish might swim in variable ocean currents, with calculated speeds
             mf:datetimes ( "2025-08-14T01:00:00+00:00"^^xsd:dateTime "2025-08-14T01:10:00+00:00"^^xsd:dateTime "2025-08-14T01:20:00+00:00"^^xsd:dateTime "2025-08-14T01:20:58+00:00"^^xsd:dateTime ) ;
             mf:interpolation "Linear"^^xsd:string ;
             mf:orientations [ :angles 0,
-                        6.579661e+01 ;
-                    :scales 1 ],
-                [ :angles 0,
-                        6.845965e+01 ;
-                    :scales 1 ],
-                [ :angles 0,
                         6.600883e+01 ;
                     :scales 1 ],
                 [ :angles 0,
                         6.824799e+01 ;
+                    :scales 1 ],
+                [ :angles 0,
+                        6.579661e+01 ;
+                    :scales 1 ],
+                [ :angles 0,
+                        6.845965e+01 ;
                     :scales 1 ] ] ;
     mf:hasTemporalProperty [ :S_effective_speed_mps [ a <http://www.opengis.net/def/param/Measure> ;
                     mf:interpolation "Linear"^^xsd:string ;
@@ -1069,21 +1069,13 @@ $defs:
             default: urn:ogc:data:time:iso8601
     additionalProperties: false
     $anchor: namedTRS
-oneOf:
+anyOf:
 - $ref: '#/$defs/movingFeatureCollection'
-- $ref: '#/$defs/movingFeatureCollection'
+- $ref: '#/$defs/movingFeature'
 x-jsonld-extra-terms:
   MovingFeature:
     x-jsonld-id: https://w3id.org/ogc/movingfeatures/MovingFeature
     x-jsonld-type: '@id'
-  temporalGeometry:
-    x-jsonld-id: https://w3id.org/ogc/movingfeatures/hasTemporalGeometry
-    x-jsonld-type: '@id'
-    x-jsonld-container: '@set'
-  temporalProperties:
-    x-jsonld-id: https://w3id.org/ogc/movingfeatures/hasTemporalProperty
-    x-jsonld-type: '@id'
-    x-jsonld-container: '@set'
   prism:
     x-jsonld-id: https://w3id.org/ogc/movingfeatures/hasFoliation
     x-jsonld-type: '@id'

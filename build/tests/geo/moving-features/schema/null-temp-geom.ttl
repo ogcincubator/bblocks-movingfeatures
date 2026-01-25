@@ -29,13 +29,13 @@
             mf:datetimes ( "2025-08-14T01:00:00+00:00"^^xsd:dateTime "2025-08-14T01:10:00+00:00"^^xsd:dateTime "2025-08-14T01:20:00+00:00"^^xsd:dateTime "2025-08-14T01:20:58+00:00"^^xsd:dateTime ) ;
             mf:interpolation "Linear"^^xsd:string ;
             mf:orientations [ :angles 0,
-                        6.845965e+01 ;
+                        6.579661e+01 ;
                     :scales 1 ],
                 [ :angles 0,
                         6.600883e+01 ;
                     :scales 1 ],
                 [ :angles 0,
-                        6.579661e+01 ;
+                        6.845965e+01 ;
                     :scales 1 ],
                 [ :angles 0,
                         6.824799e+01 ;
