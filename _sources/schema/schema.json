@@ -596,12 +596,12 @@
       "$anchor": "namedTRS"
     }
   },
- "oneOf": [
+ "anyOf": [
         {
           "$ref": "#/$defs/movingFeatureCollection"
         },
         {
-          "$ref": "#/$defs/movingFeatureCollection"
+          "$ref": "#/$defs/movingFeature"
         }
       ]
 }
