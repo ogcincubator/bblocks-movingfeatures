@@ -1,5 +1,5 @@
 @prefix : <https://w3id.org/ogc/movingfeatures#> .
-@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dct: <http://purl.org/dc/terms/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix mf: <https://w3id.org/ogc/movingfeatures/> .
 @prefix owlTime: <http://www.w3.org/2006/time#> .
@@ -7,7 +7,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/ogc/movingfeatures/prism/95013d39-3654-46cf-8f2e-5016d3fa67ea> a geojson:FeatureCollection ;
-    dcterms:time [ owlTime:hasTime ( "2025-08-14T01:00:00Z" "2025-08-14T01:20:58Z" ) ] ;
+    dct:time [ owlTime:hasTime ( "2025-08-14T01:00:00Z" "2025-08-14T01:20:58Z" ) ] ;
     geojson:bbox ( 1.5132e+02 -3.3825e+01 1.51365e+02 -3.381e+01 ) ;
     geojson:features <https://w3id.org/ogc/movingfeatures/prism/UUAV-0003> ;
     :created "2025-09-07T22:50:17.962580-06:00" ;
@@ -18,7 +18,7 @@
             :href "https://www.opengis.net/def/uom/ISO-8601/0/Gregorian" ] .
 
 <https://w3id.org/ogc/movingfeatures/prism/UUAV-0003> a geojson:Feature ;
-    dcterms:time [ owlTime:hasTime ( "2025-08-14T01:00:00Z" "2025-08-14T01:20:58Z" ) ] ;
+    dct:time [ owlTime:hasTime ( "2025-08-14T01:00:00Z" "2025-08-14T01:20:58Z" ) ] ;
     geojson:bbox ( 1.5132e+02 -3.3825e+01 1.51365e+02 -3.381e+01 ) ;
     geojson:geometry [ a geojson:LineString ;
             geojson:coordinates ( ( 1.5132e+02 -3.3825e+01 ) ( 1.513415e+02 -3.381792e+01 ) ( 1.513629e+02 -3.381077e+01 ) ( 1.51365e+02 -3.381e+01 ) ) ] ;
@@ -29,16 +29,16 @@
             mf:datetimes ( "2025-08-14T01:00:00+00:00"^^xsd:dateTime "2025-08-14T01:10:00+00:00"^^xsd:dateTime "2025-08-14T01:20:00+00:00"^^xsd:dateTime "2025-08-14T01:20:58+00:00"^^xsd:dateTime ) ;
             mf:interpolation "Linear"^^xsd:string ;
             mf:orientations [ :angles 0,
-                        6.579661e+01 ;
+                        6.845965e+01 ;
                     :scales 1 ],
                 [ :angles 0,
                         6.600883e+01 ;
                     :scales 1 ],
                 [ :angles 0,
-                        6.824799e+01 ;
+                        6.579661e+01 ;
                     :scales 1 ],
                 [ :angles 0,
-                        6.845965e+01 ;
+                        6.824799e+01 ;
                     :scales 1 ] ] ;
     mf:hasTemporalProperty [ :S_effective_speed_mps [ a <http://www.opengis.net/def/param/Measure> ;
                     mf:interpolation "Linear"^^xsd:string ;

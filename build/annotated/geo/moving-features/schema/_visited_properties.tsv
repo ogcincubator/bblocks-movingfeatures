@@ -1,20 +1,6 @@
 path	@id
-/type	@type
-/featureType	https://purl.org/geojson/vocab#collectionFeatureType
-/geometryDimension	
-/coordRefSys	
-/coordRefSys/type	
-/coordRefSys/href	
-/coordRefSys/epoch	
-/links	http://www.w3.org/2000/01/rdf-schema#seeAlso
-/links/href	http://www.w3.org/ns/oa#hasTarget
-/links/rel	http://www.iana.org/assignments/relation
-/links/anchor	
-/links/type	http://purl.org/dc/terms/type
-/links/hreflang	http://purl.org/dc/terms/language
-/links/title	http://www.w3.org/2000/01/rdf-schema#label
-/links/length	http://purl.org/dc/terms/extent
-/features	https://purl.org/geojson/vocab#features
+/type	
+/features	
 /features/type	@type
 /features/id	@id
 /features/properties	@nest
@@ -41,6 +27,9 @@ path	@id
 /features/time/timestamp	http://www.w3.org/2006/time#hasTime
 /features/time/interval	http://www.w3.org/2006/time#hasTime
 /features/coordRefSys	http://www.opengis.net/def/glossary/term/CoordinateReferenceSystemCRS
+/features/coordRefSys/type	
+/features/coordRefSys/href	
+/features/coordRefSys/epoch	
 /features/place	http://purl.org/dc/terms/spatial
 /features/place/type	
 /features/place/coordRefSys	
@@ -61,10 +50,6 @@ path	@id
 /features/geometry/measures/enabled	
 /features/geometry/measures/unit	
 /features/geometry/measures/description	
-/bbox	
-/timeStamp	
-/numberMatched	
-/numberReturned	
 /features/temporalGeometry	https://w3id.org/ogc/movingfeatures/hasTemporalGeometry
 /features/temporalGeometry/type	
 /features/temporalGeometry/datetimes	https://w3id.org/ogc/movingfeatures/datetimes
@@ -87,5 +72,6 @@ path	@id
 /features/temporalProperties/^S_/form	https://w3id.org/ogc/movingfeatures/form
 /features/temporalProperties/^S_/description	
 /features/temporalProperties/datetimes	https://w3id.org/ogc/movingfeatures/datetimes
+/coordRefSys	
 /tempRefSys	https://w3id.org/ogc/movingfeatures/hasTRS
 /label	

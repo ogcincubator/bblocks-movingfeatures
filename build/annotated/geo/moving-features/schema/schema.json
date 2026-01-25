@@ -2,18 +2,6 @@
   "$schema": "http://json-schema.org/draft/2020-12/schema",
   "$id": "http://www.opengis.net/spec/movingfeatures/json/1.0/prism/MF-JSON_Prism.schema.json",
   "title": "OGC Moving Feature JSON Prism schema",
-  "allOf": [
-    {
-      "$ref": "https://opengeospatial.github.io/bblocks/annotated-schemas/geo/json-fg/featureCollection-lenient/schema.json"
-    },
-    {
-      "oneOf": [
-        {
-          "$ref": "#/$defs/movingFeatureCollection"
-        }
-      ]
-    }
-  ],
   "$defs": {
     "nullableString": {
       "oneOf": [
@@ -646,6 +634,14 @@
       "$anchor": "namedTRS"
     }
   },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/movingFeatureCollection"
+    },
+    {
+      "$ref": "#/$defs/movingFeatureCollection"
+    }
+  ],
   "x-jsonld-extra-terms": {
     "MovingFeature": {
       "x-jsonld-id": "https://w3id.org/ogc/movingfeatures/MovingFeature",

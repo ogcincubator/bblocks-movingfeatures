@@ -167,7 +167,7 @@
   "name": "Building Blocks - OGC Moving Features",
   "abstract": "OGC Moving Features - testbed version for alignment with JSON-FG\n",
   "description": "Slightly modified from MV 1.1 Prism to conform to JSON-FG model.\n",
-  "modified": "2026-01-25T03:57:30.606785",
+  "modified": "2026-01-25T06:44:21.165279",
   "tooling": {
     "bblocks-postprocess": {
       "commitId": "\"da938c570c326dad590b43582182bcf06cc63198",
@@ -285,9 +285,8 @@
       "maturity": "development",
       "scope": "unstable",
       "dependsOn": [
-        "bblocks://ogc.geo.moving-features.ontology",
-        "bblocks://ogc.geo.json-fg.featureCollection-lenient",
-        "bblocks://ogc.geo.json-fg.feature-lenient"
+        "bblocks://ogc.geo.json-fg.feature-lenient",
+        "bblocks://ogc.geo.moving-features.ontology"
       ],
       "tags": [
         "prov"
@@ -319,7 +318,7 @@
       "sourceLdContext": "https://ogcincubator.github.io/bblocks-movingfeatures/_sources/schema/context.jsonld",
       "sourceFiles": "https://ogcincubator.github.io/bblocks-movingfeatures/_sources/schema/",
       "rdfData": [],
-      "validationPassed": true,
+      "validationPassed": false,
       "testOutputs": "https://github.com/ogcincubator/bblocks-movingfeatures/blob/master/build/tests/geo/moving-features/schema/",
       "documentation": {
         "markdown": {
