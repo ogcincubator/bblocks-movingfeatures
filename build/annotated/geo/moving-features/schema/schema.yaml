@@ -484,3 +484,8 @@ x-jsonld-prefixes:
   xsd: http://www.w3.org/2001/XMLSchema#
   time: http://www.w3.org/2006/time#
   dcterms: http://purl.org/dc/terms/
+x-bblocks-metadata:
+  itemIdentifier: ogc.geo.moving-features.schema
+  register: https://ogcincubator.github.io/bblocks-movingfeatures/build/register.json
+  version: '1.0'
+  dateOfLastChange: '2026-01-25'

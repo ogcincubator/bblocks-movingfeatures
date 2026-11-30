@@ -1,5 +1,5 @@
 Validation report for ogc.geo.moving-features.schema - Moving Feature Schema
-Generated 2026-01-25T07:01:21.166050+00:00
+Generated 2026-11-30T12:01:17.483797+00:00
 === Files ===
 Using null-temp-geom.json from test resources
 JSON-LD context is present - uplifting
@@ -10,4 +10,17 @@ Output Turtle null-temp-geom.ttl created
 === JSON Schema ===
 Validation passed
 === End JSON Schema ===
+
+=== SHACL ===
+Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/ontology/ontology.ttl
+Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results
+Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
+ - Shape geojson:GeometryShape: *none*
+ - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
+ - Shape geojson:LinkShape: *none*
+ - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape geojson:FeatureShape: <https://w3id.org/ogc/movingfeatures/prism/UUAV-0003>
+
+=== End SHACL ===
 

@@ -2,99 +2,73 @@
   "@context": {
     "@base": "https://w3id.org/ogc/movingfeatures/prism/",
     "@vocab": "https://w3id.org/ogc/movingfeatures#",
-    "Feature": "geojson:Feature",
-    "FeatureCollection": "geojson:FeatureCollection",
-    "GeometryCollection": "geojson:GeometryCollection",
-    "LineString": "geojson:LineString",
-    "MultiLineString": "geojson:MultiLineString",
-    "MultiPoint": "geojson:MultiPoint",
-    "MultiPolygon": "geojson:MultiPolygon",
-    "Point": "geojson:Point",
-    "Polygon": "geojson:Polygon",
     "features": {
-      "@container": "@set",
-      "@id": "geojson:features"
-    },
-    "type": "@type",
-    "id": "@id",
-    "properties": "@nest",
-    "geometry": "geojson:geometry",
-    "bbox": {
-      "@container": "@list",
-      "@id": "geojson:bbox"
-    },
-    "links": {
       "@context": {
-        "href": {
-          "@type": "@id",
-          "@id": "oa:hasTarget"
+        "features": {
+          "@container": "@set",
+          "@id": "geojson:features"
         },
-        "rel": {
+        "type": "@type",
+        "id": "@id",
+        "geometry": "geojson:geometry",
+        "links": {
           "@context": {
-            "@base": "http://www.iana.org/assignments/relation/"
+            "href": {
+              "@type": "@id",
+              "@id": "oa:hasTarget"
+            },
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "type": "dcterms:type",
+            "hreflang": "dcterms:language",
+            "title": "rdfs:label",
+            "length": "dcterms:extent"
           },
-          "@id": "http://www.iana.org/assignments/relation",
-          "@type": "@id"
+          "@id": "rdfs:seeAlso"
         },
-        "type": "dcterms:type",
-        "hreflang": "dcterms:language",
-        "title": "rdfs:label",
-        "length": "dcterms:extent"
-      },
-      "@id": "rdfs:seeAlso"
-    },
-    "featureType": "@type",
-    "time": {
-      "@context": {
-        "date": {
-          "@id": "owlTime:hasTime",
-          "@type": "xsd:date"
+        "featureType": "@type",
+        "time": {
+          "@context": {
+            "date": {
+              "@id": "time:hasTime",
+              "@type": "xsd:date"
+            },
+            "timestamp": {
+              "@id": "time:hasTime",
+              "@type": "xsd:dateTime"
+            },
+            "interval": {
+              "@id": "time:hasTime",
+              "@container": "@list"
+            }
+          },
+          "@id": "dcterms:time"
         },
-        "timestamp": {
-          "@id": "owlTime:hasTime",
-          "@type": "xsd:dateTime"
-        },
-        "interval": {
-          "@id": "owlTime:hasTime",
-          "@container": "@list"
+        "coordRefSys": "http://www.opengis.net/def/glossary/term/CoordinateReferenceSystemCRS",
+        "place": "dcterms:spatial",
+        "Prism": {
+          "@id": "geojson:Prism",
+          "@context": {
+            "base": "geojson:prismBase",
+            "lower": "geojson:prismLower",
+            "upper": "geojson:prismUpper"
+          }
         }
-      },
-      "@id": "dcterms:time"
-    },
-    "coordRefSys": "http://www.opengis.net/def/glossary/term/CoordinateReferenceSystemCRS",
-    "place": "dcterms:spatial",
-    "Polyhedron": "geojson:Polyhedron",
-    "MultiPolyhedron": "geojson:MultiPolyhedron",
-    "Prism": {
-      "@id": "geojson:Prism",
-      "@context": {
-        "base": "geojson:prismBase",
-        "lower": "geojson:prismLower",
-        "upper": "geojson:prismUpper"
       }
     },
-    "MultiPrism": {
-      "@id": "geojson:MultiPrism",
-      "@context": {
-        "prisms": "geojson:prisms"
-      }
-    },
-    "coordinates": {
-      "@container": "@list",
-      "@id": "geojson:coordinates"
-    },
-    "geometries": {
-      "@id": "geojson:geometry",
-      "@container": "@list"
+    "tempRefSys": {
+      "@id": "mf:hasTRS",
+      "@type": "@id"
     },
     "temporalGeometry": {
       "@id": "mf:hasTemporalGeometry",
       "@type": "@id",
       "@container": "@set"
-    },
-    "tempRefSys": {
-      "@id": "mf:hasTRS",
-      "@type": "@id"
     },
     "temporalProperties": {
       "@id": "mf:hasTemporalProperty",
@@ -163,6 +137,7 @@
     "MovingPoint": "mf:MovingPoint",
     "MovingLineString": "mf:MovingLineString",
     "MovingPolygon": "mf:MovingPolygon",
+    "Prism": "mf:Prism",
     "TemporalGeometry": "mf:TemporalGeometry",
     "Foliation": "mf:Foliation",
     "Leaf": "mf:Leaf",
@@ -172,8 +147,39 @@
     "Discrete": "http://www.opengis.net/def/interpolation/Discrete",
     "Timestamp": "http://www.opengis.net/def/param/Timestamp",
     "Measure": "http://www.opengis.net/def/param/Measure",
+    "Feature": "geojson:Feature",
+    "FeatureCollection": "geojson:FeatureCollection",
+    "GeometryCollection": "geojson:GeometryCollection",
+    "LineString": "geojson:LineString",
+    "MultiLineString": "geojson:MultiLineString",
+    "MultiPoint": "geojson:MultiPoint",
+    "MultiPolygon": "geojson:MultiPolygon",
+    "Point": "geojson:Point",
+    "Polygon": "geojson:Polygon",
+    "properties": "@nest",
+    "Polyhedron": "geojson:Polyhedron",
+    "MultiPolyhedron": "geojson:MultiPolyhedron",
+    "MultiPrism": {
+      "@id": "geojson:MultiPrism",
+      "@context": {
+        "prisms": "geojson:prisms"
+      }
+    },
+    "bbox": {
+      "@container": "@list",
+      "@id": "geojson:bbox"
+    },
+    "coordinates": {
+      "@container": "@list",
+      "@id": "geojson:coordinates"
+    },
+    "geometries": {
+      "@id": "geojson:geometry",
+      "@container": "@list"
+    },
     "mf": "https://w3id.org/ogc/movingfeatures/",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "time": "http://www.w3.org/2006/time#",
     "dcterms": "http://purl.org/dc/terms/",
     "geojson": "https://purl.org/geojson/vocab#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",

@@ -2,14 +2,15 @@
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
-@prefix ns1: <http://www.iana.org/assignments/> .
-@prefix ns2: <http://www.w3.org/ns/oa#> .
+@prefix ns1: <http://www.w3.org/ns/oa#> .
+@prefix ns2: <http://www.iana.org/assignments/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prof: <http://www.w3.org/ns/dx/prof/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix role: <http://www.w3.org/ns/dx/prof/role/> .
 @prefix schema: <https://schema.org/> .
+@prefix shacl: <https://www.w3.org/TR/shacl/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
@@ -20,30 +21,35 @@
     rdfs:label "Moving Feature Schema" ;
     dct:abstract "A Moving Feature profile of OGC FG-JSON based on MF-JSON moving features model - but with explicit reuse of common components."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
     dct:created "2023-05-19T00:00:00+00:00"^^xsd:dateTime ;
-    dct:description [ dct:format "application/json" ;
+    dct:description [ dct:format "text/markdown" ;
+            rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-movingfeatures/build/generateddocs/markdown/geo/moving-features/schema/index.md> ],
+        [ dct:format "application/json" ;
             rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-movingfeatures/build/generateddocs/json-full/geo/moving-features/schema/index.json> ],
         [ dct:format "text/html" ;
-            rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-movingfeatures/bblock/ogc.geo.moving-features.schema> ],
-        [ dct:format "text/markdown" ;
-            rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-movingfeatures/build/generateddocs/markdown/geo/moving-features/schema/index.md> ] ;
+            rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-movingfeatures/bblock/ogc.geo.moving-features.schema> ] ;
     dct:hasVersion "1.0" ;
     dct:modified "2026-01-25"^^xsd:date ;
     skos:inScheme <https://ogcincubator.github.io/bblocks-movingfeatures/> ;
     skos:prefLabel "Moving Feature Schema" ;
     skos:topConceptOf <https://ogcincubator.github.io/bblocks-movingfeatures/> ;
     dcat:keyword "prov" ;
-    prof:hasResource [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
-            dct:format "application/ld+json" ;
-            prof:hasArtifact <https://ogcincubator.github.io/bblocks-movingfeatures/build/annotated/geo/moving-features/schema/context.jsonld> ;
-            prof:hasRole role:mapping ],
-        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+    prof:hasResource [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
             dct:format "application/yaml" ;
             prof:hasArtifact <https://ogcincubator.github.io/bblocks-movingfeatures/build/annotated/geo/moving-features/schema/schema.yaml> ;
             prof:hasRole role:schema ],
         [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
             dct:format "application/json" ;
             prof:hasArtifact <https://ogcincubator.github.io/bblocks-movingfeatures/build/annotated/geo/moving-features/schema/schema.json> ;
-            prof:hasRole role:schema ] ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+            dct:format "application/ld+json" ;
+            prof:hasArtifact <https://ogcincubator.github.io/bblocks-movingfeatures/build/annotated/geo/moving-features/schema/context.jsonld> ;
+            prof:hasRole role:mapping ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
+            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
+            prof:hasRole role:validation ] ;
     bblocks:dependsOn <bblocks://ogc.geo.json-fg.feature-lenient>,
         <bblocks://ogc.geo.moving-features.ontology> ;
     bblocks:hasSourceJsonLdContext <https://ogcincubator.github.io/bblocks-movingfeatures/_sources/schema/context.jsonld> ;
@@ -55,18 +61,18 @@
 
 <https://ogcincubator.github.io/bblocks-movingfeatures/build/bblocks.ttl> a prov:Entity ;
     dct:format "text/turtle" ;
-    prov:wasAttributedTo _:N5631222c9e6e4cc4a464484a6b461759 ;
+    prov:wasAttributedTo _:N7779bfd37bfe4748bcab50fafbe79fe8 ;
     prov:wasGeneratedBy [ a prov:Activity ;
-            prov:endedAtTime "2026-01-25T07:01:21.405662"^^xsd:dateTime ;
-            prov:startedAtTime "2026-01-25T07:01:21.215682"^^xsd:dateTime ;
+            prov:endedAtTime "2026-11-30T12:01:17.643766"^^xsd:dateTime ;
+            prov:startedAtTime "2026-11-30T12:01:17.550294"^^xsd:dateTime ;
             prov:used [ a prov:Entity ;
                     dct:format "application/yaml" ;
                     rdfs:seeAlso <file:///src/ogc/bblocks/register-context.yaml> ],
                 [ a prov:Entity ;
                     dct:format "application/json" ;
-                    dct:hasVersion "git:bb74eaf8075bd74003ed75499548ea39023b2ba9" ;
+                    dct:hasVersion "git:974c212c95afb5d54d46f4946cdb7a0ba9faba4e" ;
                     rdfs:seeAlso <https://ogcincubator.github.io/bblocks-movingfeatures/build/register.json> ] ;
-            prov:wasAssociatedWith _:N5631222c9e6e4cc4a464484a6b461759 ] .
+            prov:wasAssociatedWith _:N7779bfd37bfe4748bcab50fafbe79fe8 ] .
 
 <bblocks://ogc.geo.moving-features.ontology> a skos:Concept,
         dcat:Dataset,
@@ -74,12 +80,12 @@
         bblocks:Model ;
     rdfs:label "Moving Features ontology" ;
     dct:created "2025-06-12T00:00:00+00:00"^^xsd:dateTime ;
-    dct:description [ dct:format "text/html" ;
-            rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-movingfeatures/bblock/ogc.geo.moving-features.ontology> ],
-        [ dct:format "application/json" ;
+    dct:description [ dct:format "application/json" ;
             rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-movingfeatures/build/generateddocs/json-full/geo/moving-features/ontology/index.json> ],
         [ dct:format "text/markdown" ;
             rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-movingfeatures/build/generateddocs/markdown/geo/moving-features/ontology/index.md> ],
+        [ dct:format "text/html" ;
+            rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-movingfeatures/bblock/ogc.geo.moving-features.ontology> ],
         "Derived from MF-JSON schema documentation."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
     dct:hasVersion "1.0.0" ;
     dct:modified "2026-01-25"^^xsd:date ;
@@ -102,29 +108,29 @@
 """^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
     dct:description """Slightly modified from MV 1.1 Prism to conform to JSON-FG model.
 """^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
-    dct:modified "2026-01-25T07:01:15.188054"^^xsd:dateTime ;
+    dct:modified "2026-11-30T12:01:12.692513"^^xsd:dateTime ;
     owl:imports <https://opengeospatial.github.io/bblocks/register.json> ;
     skos:hasTopConcept <bblocks://ogc.geo.moving-features.ontology>,
         <bblocks://ogc.geo.moving-features.schema> ;
     skos:prefLabel "Building Blocks - OGC Moving Features" ;
-    prof:hasResource [ rdfs:label "This Building Blocks Register in RDF Turtle format" ;
+    prof:hasResource [ rdfs:label "This Building Blocks Register in JSON format" ;
+            dct:type "application/json" ;
+            ns2:relation <http://www.iana.org/assignments/relation/self> ;
+            ns1:hasTarget <https://ogcincubator.github.io/bblocks-movingfeatures/build/register.json> ],
+        [ rdfs:label "This Building Blocks Register in RDF Turtle format" ;
             dct:type "text/turtle" ;
-            ns1:relation <http://www.iana.org/assignments/relation/self> ;
-            ns2:hasTarget <https://ogcincubator.github.io/bblocks-movingfeatures/build/bblocks.ttl> ],
+            ns2:relation <http://www.iana.org/assignments/relation/self> ;
+            ns1:hasTarget <https://ogcincubator.github.io/bblocks-movingfeatures/build/bblocks.ttl> ],
         [ rdfs:label "This Building Blocks Register in JSON-LD format" ;
             dct:type "application/ld+json" ;
-            ns1:relation <http://www.iana.org/assignments/relation/self> ;
-            ns2:hasTarget <https://ogcincubator.github.io/bblocks-movingfeatures/build/bblocks.jsonld> ],
-        [ rdfs:label "This Building Blocks Register in JSON format" ;
-            dct:type "application/json" ;
-            ns1:relation <http://www.iana.org/assignments/relation/self> ;
-            ns2:hasTarget <https://ogcincubator.github.io/bblocks-movingfeatures/build/register.json> ] ;
+            ns2:relation <http://www.iana.org/assignments/relation/self> ;
+            ns1:hasTarget <https://ogcincubator.github.io/bblocks-movingfeatures/build/bblocks.jsonld> ] ;
     foaf:homepage <https://ogcincubator.github.io/bblocks-movingfeatures/> ;
     bblocks:hasValidationReport <https://ogcincubator.github.io/bblocks-movingfeatures/build/tests/report.html> .
 
-_:N5631222c9e6e4cc4a464484a6b461759 a prov:Agent,
+_:N7779bfd37bfe4748bcab50fafbe79fe8 a prov:Agent,
         schema:SoftwareApplication ;
     rdfs:label "OGC-NA tools" ;
-    dct:hasVersion "0.5.16" ;
+    dct:hasVersion "0.6.1" ;
     rdfs:seeAlso <https://github.com/opengeospatial/ogc-na-tools> .
 

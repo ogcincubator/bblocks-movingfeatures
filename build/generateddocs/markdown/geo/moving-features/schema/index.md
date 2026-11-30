@@ -491,16 +491,8 @@ A path a fish might swim in variable ocean currents, with calculated speeds
 @prefix time: <http://www.w3.org/2006/time#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://w3id.org/ogc/movingfeatures/prism/95013d39-3654-46cf-8f2e-5016d3fa67ea> a geojson:FeatureCollection ;
-    dcterms:time [ time:hasTime ( "2025-08-14T01:00:00Z" "2025-08-14T01:20:58Z" ) ] ;
-    geojson:bbox ( 1.5132e+02 -3.3825e+01 1.51365e+02 -3.381e+01 ) ;
-    geojson:features <https://w3id.org/ogc/movingfeatures/prism/UUAV-0003> ;
-    :coordRefSystem "urn:ogc:def:crs:OGC:1.3:CRS84" ;
-    :created "2025-09-07T22:50:17.962580-06:00" ;
-    mf:hasTRS <https://www.opengis.net/def/uom/ISO-8601/0/Gregorian> .
-
 <https://w3id.org/ogc/movingfeatures/prism/UUAV-0003> a geojson:Feature ;
-    dcterms:time [ time:hasTime ( "2025-08-14T01:00:00Z" "2025-08-14T01:20:58Z" ) ] ;
+    dcterms:time [ dcterms:timehasTime ( "2025-08-14T01:00:00Z" "2025-08-14T01:20:58Z" ) ] ;
     geojson:bbox ( 1.5132e+02 -3.3825e+01 1.51365e+02 -3.381e+01 ) ;
     geojson:geometry [ a geojson:LineString ;
             geojson:coordinates ( ( 1.5132e+02 -3.3825e+01 ) ( 1.513415e+02 -3.381792e+01 ) ( 1.513629e+02 -3.381077e+01 ) ( 1.51365e+02 -3.381e+01 ) ) ] ;
@@ -510,9 +502,6 @@ A path a fish might swim in variable ocean currents, with calculated speeds
             mf:datetimes ( "2025-08-14T01:00:00+00:00"^^xsd:dateTime "2025-08-14T01:10:00+00:00"^^xsd:dateTime "2025-08-14T01:20:00+00:00"^^xsd:dateTime "2025-08-14T01:20:58+00:00"^^xsd:dateTime ) ;
             mf:interpolation "Linear"^^xsd:string ;
             mf:orientations [ :angles 0,
-                        6.600883e+01 ;
-                    :scales 1 ],
-                [ :angles 0,
                         6.824799e+01 ;
                     :scales 1 ],
                 [ :angles 0,
@@ -520,6 +509,9 @@ A path a fish might swim in variable ocean currents, with calculated speeds
                     :scales 1 ],
                 [ :angles 0,
                         6.845965e+01 ;
+                    :scales 1 ],
+                [ :angles 0,
+                        6.600883e+01 ;
                     :scales 1 ] ] ;
     mf:hasTemporalProperty [ :S_effective_speed_mps [ a <http://www.opengis.net/def/param/Measure> ;
                     mf:interpolation "Linear"^^xsd:string ;
@@ -531,6 +523,16 @@ A path a fish might swim in variable ocean currents, with calculated speeds
                     mf:interpolation "Linear"^^xsd:string ;
                     mf:values ( -2.693668e-02 -2.693668e-02 -2.693668e-02 -2.693668e-02 ) ] ;
             mf:datetimes ( "2025-08-14T01:00:01+00:00"^^xsd:dateTime "2025-08-14T01:10:00+00:00"^^xsd:dateTime "2025-08-14T01:20:00+00:00"^^xsd:dateTime "2025-08-14T01:20:58+00:00"^^xsd:dateTime ) ] .
+
+[] time: [ :interval "2025-08-14T01:00:00Z",
+                "2025-08-14T01:20:58Z" ] ;
+    geojson:bbox ( 1.5132e+02 -3.3825e+01 1.51365e+02 -3.381e+01 ) ;
+    :coordRefSystem "urn:ogc:def:crs:OGC:1.3:CRS84" ;
+    :created "2025-09-07T22:50:17.962580-06:00" ;
+    :features <https://w3id.org/ogc/movingfeatures/prism/UUAV-0003> ;
+    :id "95013d39-3654-46cf-8f2e-5016d3fa67ea" ;
+    :type "FeatureCollection" ;
+    mf:hasTRS <https://www.opengis.net/def/uom/ISO-8601/0/Gregorian> .
 
 
 ```
@@ -635,13 +637,13 @@ A path a fish might swim in variable ocean currents, with calculated speeds
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-[] :S_effective_speed_mps [ a <http://www.opengis.net/def/param/Measure> ;
+[] :S_effective_speed_mps [ :type "Measure" ;
             mf:interpolation "Linear"^^xsd:string ;
             mf:values ( 3.562558e+00 3.562509e+00 3.562017e+00 3.574171e+00 ) ] ;
-    :S_u_current_mps [ a <http://www.opengis.net/def/param/Measure> ;
+    :S_u_current_mps [ :type "Measure" ;
             mf:interpolation "Linear"^^xsd:string ;
             mf:values ( -3.075594e-02 -3.075594e-02 -3.075594e-02 -3.075594e-02 ) ] ;
-    :S_v_current_mps [ a <http://www.opengis.net/def/param/Measure> ;
+    :S_v_current_mps [ :type "Measure" ;
             mf:interpolation "Linear"^^xsd:string ;
             mf:values ( -2.693668e-02 -2.693668e-02 -2.693668e-02 -2.693668e-02 ) ] ;
     mf:datetimes ( "2025-08-14T01:00:01+00:00"^^xsd:dateTime "2025-08-14T01:10:00+00:00"^^xsd:dateTime "2025-08-14T01:20:00+00:00"^^xsd:dateTime "2025-08-14T01:20:58+00:00"^^xsd:dateTime ) .
@@ -1138,6 +1140,11 @@ x-jsonld-prefixes:
   xsd: http://www.w3.org/2001/XMLSchema#
   time: http://www.w3.org/2006/time#
   dcterms: http://purl.org/dc/terms/
+x-bblocks-metadata:
+  itemIdentifier: ogc.geo.moving-features.schema
+  register: https://ogcincubator.github.io/bblocks-movingfeatures/build/register.json
+  version: '1.0'
+  dateOfLastChange: '2026-01-25'
 
 ```
 
@@ -1154,99 +1161,73 @@ Links to the schema:
   "@context": {
     "@base": "https://w3id.org/ogc/movingfeatures/prism/",
     "@vocab": "https://w3id.org/ogc/movingfeatures#",
-    "Feature": "geojson:Feature",
-    "FeatureCollection": "geojson:FeatureCollection",
-    "GeometryCollection": "geojson:GeometryCollection",
-    "LineString": "geojson:LineString",
-    "MultiLineString": "geojson:MultiLineString",
-    "MultiPoint": "geojson:MultiPoint",
-    "MultiPolygon": "geojson:MultiPolygon",
-    "Point": "geojson:Point",
-    "Polygon": "geojson:Polygon",
     "features": {
-      "@container": "@set",
-      "@id": "geojson:features"
-    },
-    "type": "@type",
-    "id": "@id",
-    "properties": "@nest",
-    "geometry": "geojson:geometry",
-    "bbox": {
-      "@container": "@list",
-      "@id": "geojson:bbox"
-    },
-    "links": {
       "@context": {
-        "href": {
-          "@type": "@id",
-          "@id": "oa:hasTarget"
+        "features": {
+          "@container": "@set",
+          "@id": "geojson:features"
         },
-        "rel": {
+        "type": "@type",
+        "id": "@id",
+        "geometry": "geojson:geometry",
+        "links": {
           "@context": {
-            "@base": "http://www.iana.org/assignments/relation/"
+            "href": {
+              "@type": "@id",
+              "@id": "oa:hasTarget"
+            },
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "type": "dcterms:type",
+            "hreflang": "dcterms:language",
+            "title": "rdfs:label",
+            "length": "dcterms:extent"
           },
-          "@id": "http://www.iana.org/assignments/relation",
-          "@type": "@id"
+          "@id": "rdfs:seeAlso"
         },
-        "type": "dcterms:type",
-        "hreflang": "dcterms:language",
-        "title": "rdfs:label",
-        "length": "dcterms:extent"
-      },
-      "@id": "rdfs:seeAlso"
-    },
-    "featureType": "@type",
-    "time": {
-      "@context": {
-        "date": {
-          "@id": "owlTime:hasTime",
-          "@type": "xsd:date"
+        "featureType": "@type",
+        "time": {
+          "@context": {
+            "date": {
+              "@id": "time:hasTime",
+              "@type": "xsd:date"
+            },
+            "timestamp": {
+              "@id": "time:hasTime",
+              "@type": "xsd:dateTime"
+            },
+            "interval": {
+              "@id": "time:hasTime",
+              "@container": "@list"
+            }
+          },
+          "@id": "dcterms:time"
         },
-        "timestamp": {
-          "@id": "owlTime:hasTime",
-          "@type": "xsd:dateTime"
-        },
-        "interval": {
-          "@id": "owlTime:hasTime",
-          "@container": "@list"
+        "coordRefSys": "http://www.opengis.net/def/glossary/term/CoordinateReferenceSystemCRS",
+        "place": "dcterms:spatial",
+        "Prism": {
+          "@id": "geojson:Prism",
+          "@context": {
+            "base": "geojson:prismBase",
+            "lower": "geojson:prismLower",
+            "upper": "geojson:prismUpper"
+          }
         }
-      },
-      "@id": "dcterms:time"
-    },
-    "coordRefSys": "http://www.opengis.net/def/glossary/term/CoordinateReferenceSystemCRS",
-    "place": "dcterms:spatial",
-    "Polyhedron": "geojson:Polyhedron",
-    "MultiPolyhedron": "geojson:MultiPolyhedron",
-    "Prism": {
-      "@id": "geojson:Prism",
-      "@context": {
-        "base": "geojson:prismBase",
-        "lower": "geojson:prismLower",
-        "upper": "geojson:prismUpper"
       }
     },
-    "MultiPrism": {
-      "@id": "geojson:MultiPrism",
-      "@context": {
-        "prisms": "geojson:prisms"
-      }
-    },
-    "coordinates": {
-      "@container": "@list",
-      "@id": "geojson:coordinates"
-    },
-    "geometries": {
-      "@id": "geojson:geometry",
-      "@container": "@list"
+    "tempRefSys": {
+      "@id": "mf:hasTRS",
+      "@type": "@id"
     },
     "temporalGeometry": {
       "@id": "mf:hasTemporalGeometry",
       "@type": "@id",
       "@container": "@set"
-    },
-    "tempRefSys": {
-      "@id": "mf:hasTRS",
-      "@type": "@id"
     },
     "temporalProperties": {
       "@id": "mf:hasTemporalProperty",
@@ -1315,6 +1296,7 @@ Links to the schema:
     "MovingPoint": "mf:MovingPoint",
     "MovingLineString": "mf:MovingLineString",
     "MovingPolygon": "mf:MovingPolygon",
+    "Prism": "mf:Prism",
     "TemporalGeometry": "mf:TemporalGeometry",
     "Foliation": "mf:Foliation",
     "Leaf": "mf:Leaf",
@@ -1324,8 +1306,39 @@ Links to the schema:
     "Discrete": "http://www.opengis.net/def/interpolation/Discrete",
     "Timestamp": "http://www.opengis.net/def/param/Timestamp",
     "Measure": "http://www.opengis.net/def/param/Measure",
+    "Feature": "geojson:Feature",
+    "FeatureCollection": "geojson:FeatureCollection",
+    "GeometryCollection": "geojson:GeometryCollection",
+    "LineString": "geojson:LineString",
+    "MultiLineString": "geojson:MultiLineString",
+    "MultiPoint": "geojson:MultiPoint",
+    "MultiPolygon": "geojson:MultiPolygon",
+    "Point": "geojson:Point",
+    "Polygon": "geojson:Polygon",
+    "properties": "@nest",
+    "Polyhedron": "geojson:Polyhedron",
+    "MultiPolyhedron": "geojson:MultiPolyhedron",
+    "MultiPrism": {
+      "@id": "geojson:MultiPrism",
+      "@context": {
+        "prisms": "geojson:prisms"
+      }
+    },
+    "bbox": {
+      "@container": "@list",
+      "@id": "geojson:bbox"
+    },
+    "coordinates": {
+      "@container": "@list",
+      "@id": "geojson:coordinates"
+    },
+    "geometries": {
+      "@id": "geojson:geometry",
+      "@container": "@list"
+    },
     "mf": "https://w3id.org/ogc/movingfeatures/",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "time": "http://www.w3.org/2006/time#",
     "dcterms": "http://purl.org/dc/terms/",
     "geojson": "https://purl.org/geojson/vocab#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",

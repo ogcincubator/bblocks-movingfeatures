@@ -3,13 +3,13 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-[] :S_effective_speed_mps [ a <http://www.opengis.net/def/param/Measure> ;
+[] :S_effective_speed_mps [ :type "Measure" ;
             mf:interpolation "Linear"^^xsd:string ;
             mf:values ( 3.562558e+00 3.562509e+00 3.562017e+00 3.574171e+00 ) ] ;
-    :S_u_current_mps [ a <http://www.opengis.net/def/param/Measure> ;
+    :S_u_current_mps [ :type "Measure" ;
             mf:interpolation "Linear"^^xsd:string ;
             mf:values ( -3.075594e-02 -3.075594e-02 -3.075594e-02 -3.075594e-02 ) ] ;
-    :S_v_current_mps [ a <http://www.opengis.net/def/param/Measure> ;
+    :S_v_current_mps [ :type "Measure" ;
             mf:interpolation "Linear"^^xsd:string ;
             mf:values ( -2.693668e-02 -2.693668e-02 -2.693668e-02 -2.693668e-02 ) ] ;
     mf:datetimes ( "2025-08-14T01:00:01+00:00"^^xsd:dateTime "2025-08-14T01:10:00+00:00"^^xsd:dateTime "2025-08-14T01:20:00+00:00"^^xsd:dateTime "2025-08-14T01:20:58+00:00"^^xsd:dateTime ) .
